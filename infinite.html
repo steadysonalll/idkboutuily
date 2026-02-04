@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Forever Person</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #ffe6ee, #fff5f8);
+  overflow: hidden;
+}
+
+.section {
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.section.active {
+  display: flex;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  max-width: 500px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h2 {
+  margin-top: 20px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.yes1 {
+  background: #ff4d6d;
+  color: white;
+}
+
+.yes2 {
+  background: #ffd6e0;
+  color: #333;
+}
+
+.next {
+  background: #ccc;
+}
+
+.hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  animation: float 4s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="section active" id="page1">
+  <div class="card">
+    <h1>Hey…</h1>
+    <p>
+      I know I’ve made the worst mistakes throughout my life,  
+      and I haven’t always been favourable towards you.
+      <br><br>
+      But trust me — it was the intensity of love,  
+      the depth of how deeply I could be consumed by you,  
+      that kept pushing you away.
+      <br><br>
+      Not intentionally. Not purposefully.  
+      I don’t know what the future holds,  
+      and I don’t even want to know —
+      <br><br>
+      as long as you’re with me.
+    </p>
+    <button class="yes1" onclick="nextPage(2)">Swipe up →</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="page2">
+  <div class="card">
+    <h1>My Dearest Forever Person</h1>
+    <p>
+      Not for a moment.  
+      Not out of habit.  
+      But with intention and choice —
+    </p>
+    <h2>Will you lock in and be my Valentine? 💞</h2>
+
+    <button class="yes1" onclick="choosePay('me')">Yessss </button>
+    <button class="yes2" onclick="choosePay('you')">Yessssssssssss </button>
+    <button class="next" onclick="nextPage(3)">Continue →</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="section" id="page3">
+  <div class="card">
+    <h1>Thank You 🧸</h1>
+    <p id="resultText">
+      Thank you for giving me this honour.  
+      Thank you for choosing me.
+    </p>
+  </div>
+  <div class="hearts" id="hearts"></div>
+</div>
+
+<script>
+let paymentChoice = "";
+
+function nextPage(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+}
+
+function choosePay(choice) {
+  paymentChoice = choice;
+  alert(choice === 'me'
+    ? "Valentine locked in 💖 — this one’s on me 😌"
+    : "Valentine locked in 😏 — you’re paying 💳");
+}
+
+function finalPageText() {
+  const text = document.getElementById('resultText');
+  if (paymentChoice === 'me') {
+    text.innerHTML += "<br><br>(And yes… this date is on me 😌)";
+  } else if (paymentChoice === 'you') {
+    text.innerHTML += "<br><br>(And yes… you’re paying 😏)";
+  }
+}
+
+document.getElementById('page3')?.addEventListener('click', () => {
+  finalPageText();
+  createHearts();
+});
+
+function createHearts() {
+  const container = document.getElementById('hearts');
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.bottom = '-20px';
+    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    container.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
